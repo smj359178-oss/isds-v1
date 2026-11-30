@@ -1,0 +1,417 @@
+/* ===========================================================================
+   ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف
+   سیستم طراحی برند (Design Tokens) بر اساس راهنمای هویت برند نسخه ۱
+   - رنگ: پالت کامل ISDS (Sharif Navy / Midnight / Royal / ISDS Blue)
+   - تایپوگرافی: Vazirmatn (فارسی، فایل محلی) + Myriad Pro (لاتین، system stack)
+   - نسبت‌های رنگی: ۴۰٪ سرمه‌ای شریف، ۳۵٪ سفید و خاکستری روشن،
+     ۶٪ آبی رویال، ۱۵٪ آبی ISDS
+   =========================================================================== */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir);
+  --font-latin: var(--font-latin-stack);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* پالت اصلی برند — Brand Color System */
+  --color-navy: #102d6d;            /* Sharif Navy — رنگ اصلی */
+  --color-navy-dark: #081f4e;       /* Sharif Midnight */
+  --color-royal: #19419c;           /* Sharif Royal */
+  --color-isds: #4263fc;            /* ISDS Blue — رنگ تأکیدی دیجیتال */
+  --color-signal-green: #18c38a;    /* Signal Green — تأکید مثبت */
+  --color-signal-orange: #ff6b2c;   /* Signal Orange — فقط برجسته‌سازی */
+
+  /* رنگ‌های خنثی روشن — Light Neutrals */
+  --color-navy-50: #f1f3f8;
+  --color-paper: #f6f7fa;
+  --color-navy-100: #dce2ee;
+  --color-mist: #e9ecf2;
+
+  /* رنگ‌های خنثی میانی — Mid Neutrals */
+  --color-navy-300: #8796b6;
+  --color-steel: #a3aaba;
+  --color-slate: #5b6478;
+
+  /* رنگ‌های تیره و فنی — Dark & Technical */
+  --color-graphite: #1e2330;
+}
+
+/* ---------------------------------------------------------------------------
+   انیمیشن‌های سیستم جلوه‌های بصری — Motion System
+   تمام جلوه‌ها با رنگ‌های برند و فقط با transform/opacity (سبک روی GPU).
+--------------------------------------------------------------------------- */
+@theme {
+  --animate-aurora-a: aurora-a 24s ease-in-out infinite;
+  --animate-aurora-b: aurora-b 28s ease-in-out infinite;
+  --animate-aurora-c: aurora-c 32s ease-in-out infinite;
+  --animate-marquee: marquee-rtl 38s linear infinite;
+  --animate-marquee-reverse: marquee-rtl-reverse 38s linear infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-float-slow: float-soft 10s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2.8s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-dash-flow: dash-flow 1.4s linear infinite;
+
+  @keyframes aurora-a {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-60px, 40px) scale(1.12); }
+    66% { transform: translate(40px, -30px) scale(0.94); }
+  }
+  @keyframes aurora-b {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(70px, -50px) scale(1.08); }
+    66% { transform: translate(-40px, 60px) scale(0.9); }
+  }
+  @keyframes aurora-c {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-70px, -40px) scale(1.15); }
+  }
+  /* جهت RTL — محتوای تکراری سمت چپ است؛ حرکت به راست حلقه بی‌درز می‌سازد */
+  @keyframes marquee-rtl {
+    to { transform: translateX(50%); }
+  }
+  @keyframes marquee-rtl-reverse {
+    from { transform: translateX(50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -26; }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+  --font-latin-stack: "Myriad Pro", "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --background: #ffffff;
+  --foreground: #1e2330;
+  --card: #ffffff;
+  --card-foreground: #1e2330;
+  --popover: #ffffff;
+  --popover-foreground: #1e2330;
+  --primary: #102d6d;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecf2;
+  --secondary-foreground: #102d6d;
+  --muted: #f1f3f8;
+  --muted-foreground: #5b6478;
+  --accent: #dce2ee;
+  --accent-foreground: #102d6d;
+  --destructive: #d64545;
+  --border: #dce2ee;
+  --input: #dce2ee;
+  --ring: #4263fc;
+  /* ترتیب رنگی نمودارها طبق راهنمای زبان بصری:
+     آبی ISDS، سرمه‌ای، آبی رویال، خاکستری ۳۰۰، نارنجی (فقط برجسته‌سازی) */
+  --chart-1: #4263fc;
+  --chart-2: #102d6d;
+  --chart-3: #19419c;
+  --chart-4: #8796b6;
+  --chart-5: #ff6b2c;
+  --sidebar: #f6f7fa;
+  --sidebar-foreground: #1e2330;
+  --sidebar-primary: #102d6d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dce2ee;
+  --sidebar-accent-foreground: #102d6d;
+  --sidebar-border: #dce2ee;
+  --sidebar-ring: #4263fc;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  /* متن‌های انگلیسی/لاتین با استک فونت لاتین برند */
+  .font-latin {
+    font-family: var(--font-latin-stack);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  ::selection {
+    background: #4263fc;
+    color: #ffffff;
+  }
+  /* اسکرول‌بار سفارشی — ظاهر یکپارچه در همه صفحات */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #8796b6 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #8796b6;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #19419c;
+  }
+  /* کاهش حرکت برای کاربران حساس به انیمیشن */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   سلسله‌مراتب تایپوگرافی برند — Typography Hierarchy
+   (واکنش‌گرا با clamp؛ بر پایه‌ی جدول راهنمای برند)
+   =========================================================================== */
+@layer utilities {
+  /* عنوان نمایشی — Display · Black · 120px · LH 115% */
+  .type-display {
+    font-weight: 900;
+    font-size: clamp(2.5rem, 7.5vw, 7.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  /* عنوان ۱ — ExtraBold · 72px · LH 120% */
+  .type-h1 {
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  /* عنوان ۲ — Bold · 48px · LH 130% */
+  .type-h2 {
+    font-weight: 700;
+    font-size: clamp(1.625rem, 3.6vw, 3rem);
+    line-height: 1.3;
+  }
+  /* عنوان ۳ — Bold · 30px · LH 145% */
+  .type-h3 {
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.4vw, 1.875rem);
+    line-height: 1.45;
+  }
+  /* لید — Regular · 24px · LH 175% */
+  .type-lead {
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 1.8vw, 1.5rem);
+    line-height: 1.75;
+  }
+  /* متن بدنه — Regular · 18px · LH 190% */
+  .type-body {
+    font-weight: 400;
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.9;
+  }
+  /* زیرنویس — Medium · 13px · LH 160% */
+  .type-caption {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ===========================================================================
+   جلوه‌های بصری پیشرفته — Premium Visual Effects (همه داخلی، بدون CDN)
+   =========================================================================== */
+@layer utilities {
+  /* متن گرادیانی برند — برای زمینه تیره */
+  .text-gradient-isds {
+    background-image: linear-gradient(115deg, #9db1ff 0%, #4263fc 45%, #18c38a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* متن گرادیانی برند — برای زمینه روشن */
+  .text-gradient-navy {
+    background-image: linear-gradient(115deg, #19419c 0%, #4263fc 55%, #18c38a 110%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* شبکه خطوط راهنما — زمینه تیره */
+  .bg-grid-lines {
+    background-image:
+      linear-gradient(to left, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 38%, black 25%, transparent 78%);
+  }
+  /* شبکه خطوط راهنما — زمینه روشن */
+  .bg-grid-lines-navy {
+    background-image:
+      linear-gradient(to left, rgba(16, 45, 109, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 45, 109, 0.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  }
+
+  /* شیشه‌ای تیره — Glassmorphism */
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  /* شیشه‌ای روشن */
+  .glass-light {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(220, 226, 238, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* درخشش نرم زیر عنصر — زیر کارت‌های هیرو */
+  .glow-under {
+    box-shadow:
+      0 24px 70px -22px rgba(66, 99, 252, 0.5),
+      0 8px 30px -12px rgba(8, 31, 78, 0.55);
+  }
+
+  /* خط گرادیانی بالای بخش‌ها */
+  .top-gradient-line {
+    position: relative;
+  }
+  .top-gradient-line::before {
+    content: "";
+    position: absolute;
+    inset-inline: 15%;
+    top: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(66, 99, 252, 0.75), transparent);
+  }
+
+  /* درخشش متن ویترین — برای بخش‌های تیره */
+  .text-glow {
+    text-shadow: 0 0 32px rgba(66, 99, 252, 0.45);
+  }
+}
+
+/* کارت نورافکن — Spotlight Card (هاله دنبال‌کننده موس + حاشیه گرادیانی) */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(66, 99, 252, 0.08)),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #4263fc, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spotlight-card:hover::after {
+  opacity: 0.9;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+.spotlight-light {
+  background: #ffffff;
+  border: 1px solid #dce2ee;
+  --spot-color: rgba(66, 99, 252, 0.075);
+}
+.spotlight-light:hover {
+  border-color: rgba(66, 99, 252, 0.45);
+  box-shadow: 0 20px 44px -20px rgba(16, 45, 109, 0.35);
+}
+/* حالت فعال — برای تب‌ها و انتخاب‌ها */
+.spotlight-light.is-active {
+  border-color: rgba(66, 99, 252, 0.65);
+  box-shadow: 0 18px 42px -18px rgba(66, 99, 252, 0.4);
+}
+.spotlight-dark {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  --spot-color: rgba(66, 99, 252, 0.16);
+}
+.spotlight-dark:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.5);
+}

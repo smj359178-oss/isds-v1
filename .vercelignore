@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.git
+upload
+download
+tool-results
+tests
+examples
+.zscripts
+mini-services
+db
+dev.log
+server.log
+skills
