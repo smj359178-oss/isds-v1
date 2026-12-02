@@ -1,0 +1,289 @@
+/* ===========================================================================
+   ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف
+   سیستم طراحی برند (Design Tokens) بر اساس راهنمای هویت برند نسخه ۱
+   - رنگ: پالت کامل ISDS (Sharif Navy / Midnight / Royal / ISDS Blue)
+   - تایپوگرافی: Vazirmatn (فارسی، فایل محلی) + استک لاتین سیستم
+   - زبان طراحی: حرفه‌ای و مینیمال به سبک شرکت‌های بزرگ (زمینه روشن،
+     یک رنگ تأکیدی منضبط، کارت‌های تخت با حاشیه ظریف)
+   =========================================================================== */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir);
+  --font-latin: var(--font-latin-stack);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* پالت اصلی برند — Brand Color System */
+  --color-navy: #102d6d;            /* Sharif Navy — رنگ اصلی */
+  --color-navy-dark: #081f4e;       /* Sharif Midnight */
+  --color-royal: #19419c;           /* Sharif Royal */
+  --color-isds: #4263fc;            /* ISDS Blue — رنگ تأکیدی دیجیتال */
+  --color-signal-green: #18c38a;    /* Signal Green — تأکید مثبت */
+  --color-signal-orange: #ff6b2c;   /* Signal Orange — فقط برجسته‌سازی */
+
+  /* رنگ‌های خنثی روشن — Light Neutrals */
+  --color-navy-50: #f1f3f8;
+  --color-paper: #f6f7fa;
+  --color-navy-100: #dce2ee;
+  --color-mist: #e9ecf2;
+
+  /* رنگ‌های خنثی میانی — Mid Neutrals */
+  --color-navy-300: #8796b6;
+  --color-steel: #a3aaba;
+  --color-slate: #5b6478;
+
+  /* رنگ‌های تیره و فنی — Dark & Technical */
+  --color-graphite: #1e2330;
+}
+
+/* ---------------------------------------------------------------------------
+   انیمیشن‌های سبک — Motion System (فقط transform/opacity، سبک روی GPU)
+--------------------------------------------------------------------------- */
+@theme {
+  --animate-marquee: marquee-rtl 38s linear infinite;
+  --animate-marquee-reverse: marquee-rtl-reverse 38s linear infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-dash-flow: dash-flow 1.4s linear infinite;
+
+  /* جهت RTL — محتوای تکراری سمت چپ است؛ حرکت به راست حلقه بی‌درز می‌سازد */
+  @keyframes marquee-rtl {
+    to { transform: translateX(50%); }
+  }
+  @keyframes marquee-rtl-reverse {
+    from { transform: translateX(50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -26; }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+  --font-latin-stack: "Myriad Pro", "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --background: #ffffff;
+  --foreground: #1e2330;
+  --card: #ffffff;
+  --card-foreground: #1e2330;
+  --popover: #ffffff;
+  --popover-foreground: #1e2330;
+  --primary: #102d6d;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecf2;
+  --secondary-foreground: #102d6d;
+  --muted: #f1f3f8;
+  --muted-foreground: #5b6478;
+  --accent: #dce2ee;
+  --accent-foreground: #102d6d;
+  --destructive: #d64545;
+  --border: #e3e8f2;
+  --input: #d5dcea;
+  --ring: #4263fc;
+  /* ترتیب رنگی نمودارها طبق راهنمای زبان بصری */
+  --chart-1: #4263fc;
+  --chart-2: #102d6d;
+  --chart-3: #19419c;
+  --chart-4: #8796b6;
+  --chart-5: #ff6b2c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  /* متن‌های انگلیسی/لاتین با استک فونت لاتین برند */
+  .font-latin {
+    font-family: var(--font-latin-stack);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  ::selection {
+    background: #4263fc;
+    color: #ffffff;
+  }
+  /* اسکرول‌بار سفارشی — ظاهر یکپارچه در همه صفحات */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #a3aaba transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #c3cbd9;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #19419c;
+  }
+  /* کاهش حرکت برای کاربران حساس به انیمیشن */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   سلسله‌مراتب تایپوگرافی برند — Typography Hierarchy
+   مقیاس حرفه‌ای و متعادل (واکنش‌گرا با clamp) — مطابق الگوی سایت‌های
+   مرجع سازمانی: عنوان اصلی دسکتاپ حداکثر ~۵۶px، خوانا و متناسب
+   =========================================================================== */
+@layer utilities {
+  /* عنوان نمایشی هیرو — ExtraBold · ۳۴ تا ۵۶px · LH 125% */
+  .type-display {
+    font-weight: 800;
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  /* عنوان ۱ صفحه — ExtraBold · ۲۸ تا ۴۴px · LH 130% */
+  .type-h1 {
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  /* عنوان ۲ بخش — Bold · ۲۲ تا ۳۰px · LH 135% */
+  .type-h2 {
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    line-height: 1.35;
+  }
+  /* عنوان ۳ کارت — Bold · ۱۸ تا ۲۲px · LH 150% */
+  .type-h3 {
+    font-weight: 700;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.5;
+  }
+  /* لید — Regular · ۱۶ تا ۱۹px · LH 180% */
+  .type-lead {
+    font-weight: 400;
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.8;
+  }
+  /* متن بدنه — Regular · ۱۵ تا ۱۷px · LH 185% */
+  .type-body {
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    line-height: 1.85;
+  }
+  /* زیرنویس — Medium · 13px · LH 160% */
+  .type-caption {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ===========================================================================
+   جلوه‌های بصری حرفه‌ای — Professional Visual Language
+   (مینیمال و سازمانی؛ همه دارایی‌ها داخلی، بدون CDN)
+   =========================================================================== */
+@layer utilities {
+  /* شبکه خطوط راهنما — زمینه روشن (نشانه فنی و ظریف) */
+  .bg-grid-lines-navy {
+    background-image:
+      linear-gradient(to left, rgba(16, 45, 109, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 45, 109, 0.045) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  }
+  /* شبکه خطوط راهنما — زمینه تیره (فوتر و هیرو تیره) */
+  .bg-grid-lines {
+    background-image:
+      linear-gradient(to left, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 38%, black 25%, transparent 78%);
+  }
+
+  /* سایه نرم سازمانی — به‌جای درخشش نئونی */
+  .shadow-enterprise {
+    box-shadow: 0 1px 2px rgba(16, 45, 109, 0.06), 0 12px 32px -16px rgba(16, 45, 109, 0.18);
+  }
+  .shadow-enterprise-lg {
+    box-shadow: 0 2px 4px rgba(16, 45, 109, 0.07), 0 24px 48px -20px rgba(16, 45, 109, 0.28);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   کارت استاندارد — سطح سفید با حاشیه ظریف و واکنش تمیز
+--------------------------------------------------------------------------- */
+.surface-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.surface-card:hover {
+  border-color: rgba(66, 99, 252, 0.35);
+  box-shadow: 0 12px 32px -18px rgba(16, 45, 109, 0.28);
+}
+/* حالت فعال — برای تب‌ها و انتخاب‌ها */
+.surface-card.is-active {
+  border-color: rgba(66, 99, 252, 0.55);
+  box-shadow: 0 10px 28px -14px rgba(66, 99, 252, 0.35);
+}
+/* کارت روی زمینه تیره */
+.surface-card-dark {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.875rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.surface-card-dark:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}

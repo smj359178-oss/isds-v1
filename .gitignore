@@ -1,58 +1,50 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-node_modules
-/.pnp
+# dependencies — وابستگی‌ها (در هر عمقی از مخزن)
+node_modules/
+.pnp
 .pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
 
 # next.js
-/.next/
-/out/
+.next/
+out/
+build/
+dist/
 
-# production
-/build
+# testing
+coverage/
 
 # misc
 .DS_Store
 *.pem
 
-# debug
+# debug / logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+dev.log
+dev.out.log
+server.log
 
 # env files — نمونه بدون رمز کامیت می‌شود، مقادیر واقعی هرگز
-.env*
+.env
+.env.*
 !.env.example
 
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-local-*
-.claude
-.z-ai-config
-*.log
-dev.log
-dev.out.log
-test
-prompt
 
-server.log
-# Skills directory
-/skills/
+# local databases (SQLite) — فایل باینری دیتابیس کامیت نمی‌شود
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # sandbox-only artifacts — جزئیات محیط اجرای محلی، جزئی از محصول نیست
 /upload/
@@ -61,11 +53,9 @@ server.log
 /examples/
 /tests/
 /.zscripts/
-/mini-services/
+/skills/
+prompt
+local-*
+.claude
+.z-ai-config
 Caddyfile
-
-# local database binary (SQLite) — فایل باینری دیتابیس محلی کامیت نمی‌شود
-/db/*.db
-/db/*.db-journal
-/db/*.db-wal
-/db/*.db-shm

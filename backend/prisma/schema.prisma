@@ -1,0 +1,24 @@
+// ---------------------------------------------------------------------------
+// اسکیمای دیتابیس سرویس بک‌اند ISDS (Prisma + SQLite)
+// مدل فعلی: پیام‌های فرم تماس — مدل‌های بعدی (NestJS) به همین فایل اضافه می‌شوند
+// ---------------------------------------------------------------------------
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
